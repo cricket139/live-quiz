@@ -1,4 +1,4 @@
-name: YouTube Cloud Live Quiz
+ name: YouTube Cloud Live Quiz
 
 on:
   workflow_dispatch:
@@ -19,8 +19,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb pulseaudio ffmpeg xdotool
 
-      - name: Start Virtual Audio & Browser
+      - name: Start Browser & Stream Quiz to YouTube Live
+        env:
+          STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
         run: |
+          CLEAN_KEY=$(echo "$STREAM_KEY" | tr -d '[:space:]')
+          if [ -z "$CLEAN_KEY" ]; then
+            echo "ERROR: YOUTUBE_STREAM_KEY khali hai!"
+            exit 1
+          fi
+
           pulseaudio -D --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=virt_sink sink_properties=device.description=Virtual_Speaker
           pactl set-default-sink virt_sink
@@ -45,16 +53,20 @@ jobs:
           DISPLAY=:99 xdotool mousemove 640 360 click 1
           sleep 2
 
-      - name: Stream Quiz to YouTube Live
-        env:
-          STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
-        run: |
-          HOURS="${{ github.event.inputs.hours }}"
+          HOURS="${{ inputs.hours || '3' }}"
           DURATION=$((HOURS * 3600))
+          echo "Starting YouTube Live for $HOURS hours ($DURATION seconds)..."
+
+          set +e
           timeout "$DURATION" ffmpeg -y \
             -f x11grab -draw_mouse 0 -framerate 30 -video_size 1280x720 -i :99.0 \
             -f pulse -i virt_sink.monitor \
             -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
             -pix_fmt yuv420p -g 60 -keyint_min 60 \
             -c:a aac -b:a 128k -ar 44100 \
-            -f flv "rtmp://a.rtmp.youtube.com/live2/$STREAM_KEY" || true
+            -f flv "rtmp://a.rtmp.youtube.com/live2/$CLEAN_KEY"
+          EXIT_CODE=$?
+          if [ "$EXIT_CODE" -ne 0 ] && [ "$EXIT_CODE" -ne 124 ]; then
+            echo "FFmpeg failed with exit code $EXIT_CODE"
+            exit "$EXIT_CODE"
+          fi
