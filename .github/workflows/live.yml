@@ -1,0 +1,60 @@
+name: YouTube Cloud Live Quiz
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Kitne ghante live chalana hai? (1 se 5)'
+        required: true
+        default: '3'
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Install Virtual Display & Audio Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb pulseaudio ffmpeg xdotool
+
+      - name: Start Virtual Audio & Browser
+        run: |
+          pulseaudio -D --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=virt_sink sink_properties=device.description=Virtual_Speaker
+          pactl set-default-sink virt_sink
+
+          Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset &
+          sleep 2
+
+          CHROME_BIN=$(command -v google-chrome-stable || command -v google-chrome || command -v chromium-browser)
+          PULSE_SINK=virt_sink DISPLAY=:99 "$CHROME_BIN" \
+            --no-sandbox \
+            --disable-dev-shm-usage \
+            --disable-gpu \
+            --kiosk \
+            --window-size=1280,720 \
+            --window-position=0,0 \
+            --autoplay-policy=no-user-gesture-required \
+            --no-first-run \
+            --disable-infobars \
+            "https://cricket139.github.io/live-quiz/" &
+          sleep 6
+
+          DISPLAY=:99 xdotool mousemove 640 360 click 1
+          sleep 2
+
+      - name: Stream Quiz to YouTube Live
+        env:
+          STREAM_KEY: ${{ secrets.YOUTUBE_STREAM_KEY }}
+        run: |
+          HOURS="${{ github.event.inputs.hours }}"
+          DURATION=$((HOURS * 3600))
+          timeout "$DURATION" ffmpeg -y \
+            -f x11grab -draw_mouse 0 -framerate 30 -video_size 1280x720 -i :99.0 \
+            -f pulse -i virt_sink.monitor \
+            -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
+            -pix_fmt yuv420p -g 60 -keyint_min 60 \
+            -c:a aac -b:a 128k -ar 44100 \
+            -f flv "rtmp://a.rtmp.youtube.com/live2/$STREAM_KEY" || true
