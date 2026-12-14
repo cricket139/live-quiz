@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
@@ -23,10 +23,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2.4vh 3.8vw;
+      padding: 2.2vh 3.5vw;
     }
-
-    /* Top Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -39,11 +37,10 @@
       gap: 10px;
       background: rgba(220, 38, 38, 0.22);
       border: 1.5px solid #ef4444;
-      padding: 0.9vh 1.5vw;
+      padding: 0.8vh 1.5vw;
       border-radius: 50px;
       font-weight: 800;
-      font-size: clamp(13px, 1.35vw, 22px);
-      letter-spacing: 0.5px;
+      font-size: clamp(14px, 1.4vw, 24px);
     }
     .dot {
       width: 11px;
@@ -60,46 +57,40 @@
       background: rgba(56, 189, 248, 0.16);
       border: 1.5px solid #38bdf8;
       color: #7dd3fc;
-      padding: 0.9vh 1.8vw;
+      padding: 0.8vh 1.8vw;
       border-radius: 50px;
       font-weight: 700;
-      font-size: clamp(13px, 1.4vw, 24px);
+      font-size: clamp(14px, 1.45vw, 25px);
     }
     .q-counter {
       background: rgba(255, 255, 255, 0.08);
-      padding: 0.9vh 1.4vw;
+      padding: 0.8vh 1.4vw;
       border-radius: 12px;
-      font-size: clamp(13px, 1.35vw, 22px);
+      font-size: clamp(14px, 1.4vw, 24px);
       color: #e2e8f0;
       font-weight: 700;
     }
-
-    /* Timer Section */
-    .timer-wrapper {
-      margin: 1.2vh 0;
-    }
+    .timer-wrapper { margin: 1vh 0; }
     .timer-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.8vh;
+      margin-bottom: 0.7vh;
       font-size: clamp(15px, 1.55vw, 26px);
       font-weight: 700;
     }
-    .status-text {
-      color: #fbbf24;
-    }
+    .status-text { color: #fbbf24; }
     .timer-box {
       background: #1e293b;
       border: 1px solid #38bdf8;
-      padding: 0.4vh 1.2vw;
+      padding: 0.3vh 1.1vw;
       border-radius: 10px;
       color: #38bdf8;
       font-weight: 800;
     }
     .progress-track {
       width: 100%;
-      height: 1.4vh;
+      height: 1.3vh;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 20px;
       overflow: hidden;
@@ -110,24 +101,22 @@
       background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
       transition: width 0.95s linear;
     }
-
-    /* Question & Options */
     .quiz-container {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2.2vh;
+      gap: 2vh;
     }
     .question-box {
       background: rgba(255, 255, 255, 0.07);
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 2.6vh 2.8vw;
+      padding: 2.5vh 2.6vw;
       text-align: center;
       font-size: clamp(20px, 2.5vw, 44px);
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.38;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
     .options-grid {
@@ -136,10 +125,10 @@
       gap: 1.8vh 2vw;
     }
     .option-card {
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(30, 41, 59, 0.92);
       border: 2px solid rgba(148, 163, 184, 0.28);
       border-radius: 16px;
-      padding: 2vh 1.8vw;
+      padding: 1.8vh 1.8vw;
       display: flex;
       align-items: center;
       gap: 1.3vw;
@@ -169,36 +158,26 @@
       background: #22c55e;
       color: #052e16;
     }
-    .option-card.dimmed {
-      opacity: 0.35;
-    }
-
-    /* Answer Reveal Box */
+    .option-card.dimmed { opacity: 0.35; }
     .fact-box {
-      min-height: 7.5vh;
+      min-height: 7vh;
       background: rgba(34, 197, 94, 0.16);
       border-left: 6px solid #22c55e;
       border-radius: 12px;
-      padding: 1.4vh 2vw;
+      padding: 1.3vh 2vw;
       font-size: clamp(16px, 1.75vw, 30px);
       font-weight: 700;
       color: #bbf7d0;
       display: flex;
       align-items: center;
       opacity: 0;
-      transform: translateY(8px);
-      transition: all 0.35s ease;
+      transition: opacity 0.35s ease;
     }
-    .fact-box.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Footer */
+    .fact-box.visible { opacity: 1; }
     .footer-bar {
       background: rgba(15, 23, 42, 0.92);
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 1.3vh 2vw;
+      padding: 1.2vh 2vw;
       border-radius: 14px;
       display: flex;
       justify-content: space-between;
@@ -206,12 +185,7 @@
       font-size: clamp(13px, 1.35vw, 22px);
       color: #cbd5e1;
     }
-    .cta-highlight {
-      color: #38bdf8;
-      font-weight: 800;
-    }
-
-    /* Sound Unlock Overlay */
+    .cta-highlight { color: #38bdf8; font-weight: 800; }
     #audioOverlay {
       position: fixed;
       inset: 0;
@@ -240,7 +214,7 @@
 
   <div id="audioOverlay" onclick="unlockAudio()">
     <button>Tap to Start Sound</button>
-    <p style="color:#94a3b8; font-size:14px;">(Timer ki awaaz chalu karne ke liye ek baar tap karein)</p>
+    <p style="color:#94a3b8; font-size:14px;">(Cloud server par ye apne aap hat jayega)</p>
   </div>
 
   <div class="top-bar">
@@ -281,13 +255,30 @@
     let audioCtx = null;
 
     function unlockAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioContext) audioCtx = new AudioContext();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       document.getElementById('audioOverlay').style.display = 'none';
     }
+
+    // Cloud server par bina click ke sound aur screen auto-start karein
+    window.addEventListener('load', () => {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) {
+        audioCtx = new AudioContext();
+        if (audioCtx.state === 'running') {
+          document.getElementById('audioOverlay').style.display = 'none';
+        } else {
+          audioCtx.resume().then(() => {
+            if (audioCtx.state === 'running') {
+              document.getElementById('audioOverlay').style.display = 'none';
+            }
+          }).catch(() => {});
+        }
+      }
+    });
 
     function playTick(urgent) {
       if (!audioCtx || audioCtx.state !== 'running') return;
