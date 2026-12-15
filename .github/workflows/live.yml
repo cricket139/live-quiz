@@ -1,4 +1,4 @@
- name: YouTube Cloud Live Quiz
+name: YouTube Cloud Live Quiz
 
 on:
   workflow_dispatch:
