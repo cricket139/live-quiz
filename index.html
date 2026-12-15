@@ -14,18 +14,23 @@
       padding: 0;
     }
 
-    body {
-      width: 100vw;
-      height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-width: 100vw;
       overflow: hidden;
       background: radial-gradient(circle at top right, #162447 0%, #0b132b 55%, #060913 100%);
       color: #f8fafc;
       font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      user-select: none;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 34px;
-      user-select: none;
+      padding: clamp(10px, 2vh, 22px) clamp(12px, 2.5vw, 34px);
+      gap: clamp(8px, 1.4vh, 14px);
     }
 
     /* Top Header */
@@ -33,38 +38,43 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid rgba(245, 158, 11, 0.35);
-      border-radius: 16px;
-      padding: 12px 24px;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(245, 158, 11, 0.38);
+      border-radius: 14px;
+      padding: clamp(8px, 1.4vh, 13px) clamp(12px, 2vw, 24px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: clamp(8px, 1.2vw, 14px);
+      min-width: 0;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: #dc2626;
       color: #fff;
       font-family: 'Poppins', sans-serif;
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 1px;
-      padding: 6px 14px;
+      font-size: clamp(11px, 1.4vw, 16px);
+      letter-spacing: 0.8px;
+      padding: 5px 11px;
       border-radius: 999px;
-      box-shadow: 0 0 16px rgba(220, 38, 38, 0.7);
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.7);
       animation: pulseLive 1.4s infinite;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .live-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       background: #fff;
       border-radius: 50%;
     }
@@ -74,49 +84,62 @@
       50% { transform: scale(1.05); }
     }
 
+    .title-wrap {
+      min-width: 0;
+    }
+
     .exam-title {
-      font-size: 24px;
+      font-size: clamp(14px, 2vw, 24px);
       font-weight: 800;
       color: #fbbf24;
-      letter-spacing: 0.3px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .exam-sub {
-      font-size: 14px;
+      font-size: clamp(11px, 1.2vw, 14px);
       color: #94a3b8;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: clamp(6px, 1.2vw, 14px);
+      flex-shrink: 0;
     }
 
     .q-counter {
       background: rgba(30, 41, 59, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: #38bdf8;
-      font-size: 19px;
+      font-size: clamp(12px, 1.5vw, 18px);
       font-weight: 700;
-      padding: 8px 18px;
-      border-radius: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
     }
 
     .timer-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 5px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #090d16;
-      font-family: 'Poppins', sans-serif;
-      font-size: 24px;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(14px, 1.9vw, 23px);
       font-weight: 800;
-      padding: 6px 20px;
-      border-radius: 12px;
-      min-width: 108px;
-      justify-content: center;
-      transition: background 0.3s ease, color 0.3s ease;
+      padding: 6px 14px;
+      border-radius: 10px;
+      min-width: clamp(72px, 8vw, 108px);
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .timer-box.urgent {
@@ -132,12 +155,12 @@
     /* Progress Bar */
     .progress-wrap {
       width: 100%;
-      height: 10px;
+      height: clamp(6px, 1vh, 10px);
       background: rgba(30, 41, 59, 0.9);
       border-radius: 999px;
       overflow: hidden;
-      margin: 12px 0;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
 
     .progress-bar {
@@ -150,69 +173,78 @@
     /* Main Question Card */
     .quiz-card {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1.5px solid rgba(148, 163, 184, 0.2);
-      border-radius: 20px;
-      padding: 24px 30px;
+      gap: clamp(10px, 1.6vh, 18px);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: clamp(12px, 2.2vh, 24px) clamp(14px, 2.4vw, 30px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
 
     .question-area {
       display: flex;
       align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: clamp(10px, 1.3vw, 16px);
+      min-width: 0;
     }
 
     .q-badge {
       background: #2563eb;
       color: #fff;
-      font-size: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(13px, 1.6vw, 20px);
       font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 10px;
+      padding: 5px 11px;
+      border-radius: 9px;
       flex-shrink: 0;
-      margin-top: 4px;
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
     .question-text {
-      font-size: 31px;
+      font-size: clamp(17px, 2.5vw, 30px);
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.38;
       color: #ffffff;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
-    /* 2x2 Options Grid */
+    /* Options Grid */
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px 22px;
+      gap: clamp(8px, 1.4vh, 16px) clamp(12px, 1.8vw, 22px);
       margin-top: auto;
+      min-width: 0;
     }
 
     .option-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      background: rgba(30, 41, 59, 0.9);
+      gap: clamp(10px, 1.2vw, 16px);
+      background: rgba(30, 41, 59, 0.92);
       border: 2px solid rgba(148, 163, 184, 0.25);
-      border-radius: 14px;
-      padding: 15px 20px;
+      border-radius: 12px;
+      padding: clamp(9px, 1.4vh, 15px) clamp(12px, 1.6vw, 20px);
+      min-width: 0;
       transition: all 0.25s ease;
     }
 
     .opt-letter {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: clamp(30px, 3.2vw, 42px);
+      height: clamp(30px, 3.2vw, 42px);
+      border-radius: 9px;
       background: rgba(56, 189, 248, 0.16);
       border: 1.5px solid #38bdf8;
       color: #38bdf8;
       font-family: 'Poppins', sans-serif;
-      font-size: 21px;
+      font-size: clamp(15px, 1.7vw, 21px);
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -221,17 +253,18 @@
     }
 
     .opt-text {
-      font-size: 24px;
+      font-size: clamp(15px, 1.9vw, 23px);
       font-weight: 600;
       color: #f1f5f9;
-      line-height: 1.3;
+      line-height: 1.28;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     .option-card.correct {
-      background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(21, 128, 61, 0.95));
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.94), rgba(21, 128, 61, 0.96));
       border-color: #4ade80;
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.55);
-      transform: scale(1.015);
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
     }
 
     .option-card.correct .opt-letter {
@@ -249,40 +282,71 @@
       opacity: 0.42;
     }
 
-    /* Explanation / Answer Banner */
+    /* Answer Banner */
     .answer-banner {
-      margin-top: 16px;
-      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(30, 41, 59, 0.75);
-      border-left: 5px solid #fbbf24;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      background: rgba(30, 41, 59, 0.8);
+      border-left: 4px solid #fbbf24;
       border-radius: 10px;
-      padding: 8px 18px;
-      font-size: 19px;
+      padding: clamp(7px, 1.1vh, 10px) clamp(12px, 1.5vw, 18px);
+      font-size: clamp(13px, 1.5vw, 18px);
       font-weight: 600;
       color: #fde68a;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .banner-main {
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .banner-sub {
+      color: #93c5fd;
+      font-size: clamp(12px, 1.3vw, 16px);
+      white-space: nowrap;
+      margin-left: auto;
     }
 
     /* Footer */
     .footer {
-      margin-top: 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.9);
+      justify-content: center;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
-      padding: 9px 22px;
-      font-size: 17px;
+      padding: clamp(7px, 1.1vh, 10px) 16px;
+      font-size: clamp(12px, 1.4vw, 17px);
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
+      flex-shrink: 0;
     }
 
     .footer-highlight {
       color: #38bdf8;
-      font-weight: 700;
+      font-weight: 800;
+    }
+
+    /* Mobile Portrait Adjustments */
+    @media (max-width: 768px) {
+      .header {
+        flex-wrap: wrap;
+      }
+      .brand {
+        flex: 1 1 auto;
+      }
+      .exam-title {
+        white-space: normal;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -292,9 +356,9 @@
   <div class="header">
     <div class="brand">
       <div class="live-badge"><span class="live-dot"></span>LIVE</div>
-      <div>
+      <div class="title-wrap">
         <div class="exam-title">MP POLICE CONSTABLE 2026</div>
-        <div class="exam-sub">MP GK + Current Affairs • 15 सेकंड महा-अभ्यास</div>
+        <div class="exam-sub">MP GK &amp; Current Affairs • Live Test</div>
       </div>
     </div>
     <div class="status-group">
@@ -318,40 +382,57 @@
     <div class="options-grid" id="optionsGrid"></div>
 
     <div class="answer-banner" id="answerBanner">
-      <span>💬 अपना उत्तर Live Chat में A, B, C या D लिखकर भेजें!</span>
-      <span id="nextHint">15 सेकंड का समय</span>
+      <span class="banner-main">💬 अपना उत्तर Live Chat में A, B, C या D लिखकर भेजें!</span>
+      <span class="banner-sub">⏱ 15 सेकंड</span>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Clean Footer -->
   <div class="footer">
-    <div>🎯 रोज़ाना लाइव प्रैक्टिस के लिए <span class="footer-highlight">SUBSCRIBE</span> ज़रूर करें 🔔</div>
-    <div>🎵 Soft Study Audio • Auto Live Quiz</div>
+    <div>🎯 रोज़ाना लाइव प्रैक्टिस के लिए चैनल को <span class="footer-highlight">SUBSCRIBE</span> ज़रूर करें 🔔</div>
   </div>
 
-  <!-- Optional Custom MP3 (agar repo me bgm.mp3 upload karein toh apne aap chalega) -->
   <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
 
   <script src="questions.js"></script>
   <script>
-    const QUESTION_SECONDS = 15; // Har sawal ke liye 15 second
-    const ANSWER_SECONDS = 5;    // Sahi jawab dikhane ke liye 5 second
+    const QUESTION_SECONDS = 15;
+    const ANSWER_SECONDS = 5;
 
-    // 1. questions.js se sawal nikalne ka safe function
-    function loadNormalizedQuestions() {
+    // 1. questions.js se sabhi sawal nikalne ka pakka tarika
+    async function loadNormalizedQuestions() {
       let raw = [];
-      if (typeof questions !== 'undefined' && Array.isArray(questions)) raw = questions;
-      else if (typeof quizData !== 'undefined' && Array.isArray(quizData)) raw = quizData;
-      else if (typeof quizQuestions !== 'undefined' && Array.isArray(quizQuestions)) raw = quizQuestions;
-      else if (typeof mpGkQuestions !== 'undefined' && Array.isArray(mpGkQuestions)) raw = mpGkQuestions;
-      else if (typeof data !== 'undefined' && Array.isArray(data)) raw = data;
-      else {
-        for (const k of Object.keys(window)) {
-          if (Array.isArray(window[k]) && window[k].length > 0 && typeof window[k][0] === 'object') {
-            raw = window[k];
+      const varNames = [
+        'questions', 'quizData', 'quizQuestions', 'mpGkQuestions',
+        'data', 'allQuestions', 'gkQuestions', 'questionBank', 'mpPoliceQuestions'
+      ];
+
+      for (const name of varNames) {
+        try {
+          const found = (new Function(`return typeof ${name} !== 'undefined' ? ${name} : null;`))();
+          if (Array.isArray(found) && found.length > 0) {
+            raw = found;
             break;
           }
-        }
+        } catch (e) {}
+      }
+
+      // Agar questions.js me kisi alag naam se const/let bana ho toh file padh kar array nikalein
+      if (!raw || raw.length === 0) {
+        try {
+          const res = await fetch('questions.js?t=' + Date.now());
+          if (res.ok) {
+            const text = await res.text();
+            const firstBracket = text.indexOf('[');
+            const lastBracket = text.lastIndexOf(']');
+            if (firstBracket !== -1 && lastBracket > firstBracket) {
+              const extracted = (new Function('return ' + text.slice(firstBracket, lastBracket + 1)))();
+              if (Array.isArray(extracted) && extracted.length > 0) {
+                raw = extracted;
+              }
+            }
+          }
+        } catch (e) {}
       }
 
       if (!raw || raw.length === 0) {
@@ -364,14 +445,27 @@
       }
 
       return raw.map((item) => {
-        const qText = item.question || item.q || item.title || "प्रश्न उपलब्ध नहीं";
-        const opts = Array.isArray(item.options)
-          ? item.options
-          : (Array.isArray(item.opts) ? item.opts : [item.a, item.b, item.c, item.d].filter(Boolean));
+        const qText = item.question || item.q || item.title || item.ques || item.text || "प्रश्न उपलब्ध नहीं";
+        let opts = [];
 
-        let ansRaw = item.answer !== undefined ? item.answer : (item.correct !== undefined ? item.correct : item.ans);
+        if (Array.isArray(item.options)) opts = item.options;
+        else if (Array.isArray(item.opts)) opts = item.opts;
+        else if (Array.isArray(item.choices)) opts = item.choices;
+        else {
+          opts = [
+            item.a || item.optionA || item.option1 || item.A,
+            item.b || item.optionB || item.option2 || item.B,
+            item.c || item.optionC || item.option3 || item.C,
+            item.d || item.optionD || item.option4 || item.D
+          ].filter((v) => v !== undefined && v !== null);
+        }
+
+        const ansRaw = item.answer !== undefined ? item.answer
+          : (item.correct !== undefined ? item.correct
+          : (item.ans !== undefined ? item.ans
+          : (item.correctAnswer !== undefined ? item.correctAnswer : item.rightAnswer)));
+
         let ansIndex = 0;
-
         if (typeof ansRaw === 'number') {
           ansIndex = ansRaw >= 1 && ansRaw <= 4 && !opts[ansRaw] ? ansRaw - 1 : ansRaw;
         } else if (typeof ansRaw === 'string') {
@@ -379,9 +473,11 @@
           const upper = trimmed.toUpperCase();
           if (['A', 'B', 'C', 'D'].includes(upper)) {
             ansIndex = ['A', 'B', 'C', 'D'].indexOf(upper);
+          } else if (['1', '2', '3', '4'].includes(upper)) {
+            ansIndex = parseInt(upper, 10) - 1;
           } else {
-            const found = opts.findIndex((o) => String(o).trim() === trimmed);
-            ansIndex = found >= 0 ? found : 0;
+            const idx = opts.findIndex((o) => String(o).trim() === trimmed);
+            ansIndex = idx >= 0 ? idx : 0;
           }
         }
 
@@ -389,22 +485,21 @@
           question: qText,
           options: opts.slice(0, 4),
           answerIndex: Math.max(0, Math.min(3, ansIndex)),
-          explanation: item.explanation || item.exp || item.fact || ""
+          explanation: item.explanation || item.exp || item.fact || item.detail || ""
         };
       });
     }
 
-    // 2. Soft Background Music + Timer Sound Engine
+    // 2. Pleasant Quiz Show Background Music + Full 15s Clock Tick-Tick
     let audioCtx = null;
-    let ambientStarted = false;
+    let musicLoopStarted = false;
     let useCustomMp3 = false;
 
-    function initAudioEngine() {
+    function initAudio() {
       const bgmEl = document.getElementById('bgmAudio');
       if (useCustomMp3 && bgmEl) {
-        bgmEl.volume = 0.12;
+        bgmEl.volume = 0.14;
         bgmEl.play().catch(() => {});
-        return;
       }
 
       if (!audioCtx) {
@@ -414,194 +509,215 @@
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
-      if (audioCtx && !ambientStarted) {
-        ambientStarted = true;
-        startSoftAmbientPad();
+      if (audioCtx && !musicLoopStarted && !useCustomMp3) {
+        musicLoopStarted = true;
+        startQuizShowMusic();
       }
     }
 
-    // Halka copyright-free ambient study music (Web Audio)
-    function startSoftAmbientPad() {
-      const chords = [
-        [261.63, 329.63, 392.00], // C major
-        [220.00, 261.63, 329.63], // A minor
-        [174.61, 220.00, 261.63], // F major
-        [196.00, 246.94, 293.66]  // G major
+    // Upbeat KBC/Quiz-show style light marimba groove
+    function startQuizShowMusic() {
+      const notes = [
+        523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+        493.88, 587.33, 783.99, 587.33, // B4 D5 G5 D5
+        440.00, 523.25, 659.25, 523.25, // A4 C5 E5 C5
+        392.00, 493.88, 587.33, 493.88  // G4 B4 D5 B4
       ];
-      let chordStep = 0;
+      const bassNotes = [130.81, 123.47, 110.00, 98.00];
+      let step = 0;
 
-      function playChord() {
-        if (!audioCtx || useCustomMp3) return;
+      setInterval(() => {
+        if (!audioCtx || audioCtx.state !== 'running' || useCustomMp3) return;
         const now = audioCtx.currentTime;
-        const freqs = chords[chordStep % chords.length];
-        chordStep++;
+        const freq = notes[step % notes.length];
 
-        freqs.forEach((f) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now);
+        // Light plucked marimba note
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.032, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
 
-          // Dhimi aawaz (~12% feel)
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.022, now + 1.2);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+        // Soft warm bass on every 4th beat
+        if (step % 4 === 0) {
+          const bassFreq = bassNotes[Math.floor(step / 4) % bassNotes.length];
+          const bOsc = audioCtx.createOscillator();
+          const bGain = audioCtx.createGain();
+          bOsc.type = 'triangle';
+          bOsc.frequency.setValueAtTime(bassFreq, now);
+          bGain.gain.setValueAtTime(0.001, now);
+          bGain.gain.linearRampToValueAtTime(0.035, now + 0.04);
+          bGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+          bOsc.connect(bGain);
+          bGain.connect(audioCtx.destination);
+          bOsc.start(now);
+          bOsc.stop(now + 1.35);
+        }
 
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 4.5);
-        });
-      }
-
-      playChord();
-      setInterval(playChord, 4200);
+        step++;
+      }, 380);
     }
 
-    function playTickSound() {
+    // Crisp clock tik-tok every single second (15s -> 1s)
+    function playClockTick(secLeft) {
       if (!audioCtx || audioCtx.state !== 'running') return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
+
+      const isUrgent = secLeft <= 4;
+      const baseFreq = isUrgent ? 1120 : (secLeft % 2 === 0 ? 880 : 720);
+
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(780, now);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      osc.frequency.setValueAtTime(baseFreq, now);
+      gain.gain.setValueAtTime(isUrgent ? 0.095 : 0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.09);
+      osc.stop(now + 0.085);
     }
 
     function playAnswerChime() {
       if (!audioCtx || audioCtx.state !== 'running') return;
       const now = audioCtx.currentTime;
-      [523.25, 659.25].forEach((freq, idx) => {
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
-        gain.gain.setValueAtTime(0.08, now + idx * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.45);
+        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+        gain.gain.setValueAtTime(0.08, now + idx * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.42);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.12);
-        osc.stop(now + idx * 0.12 + 0.48);
+        osc.start(now + idx * 0.1);
+        osc.stop(now + idx * 0.1 + 0.45);
       });
     }
 
-    // Check agar bgm.mp3 file repo me maujood hai
     fetch('bgm.mp3', { method: 'HEAD' })
       .then((res) => {
         if (res.ok) {
           useCustomMp3 = true;
-          initAudioEngine();
+          initAudio();
         }
       })
       .catch(() => {});
 
-    window.addEventListener('load', initAudioEngine);
-    document.addEventListener('click', initAudioEngine);
+    window.addEventListener('load', initAudio);
+    document.addEventListener('click', initAudio);
+    document.addEventListener('touchstart', initAudio);
 
-    // 3. Quiz Engine (15s Question + 5s Answer)
-    const quizList = loadNormalizedQuestions();
-    let currentIndex = 0;
-    let timeLeft = QUESTION_SECONDS;
-    let showingAnswer = false;
+    // 3. Quiz Loop
+    (async function startQuiz() {
+      const quizList = await loadNormalizedQuestions();
+      let currentIndex = 0;
+      let timeLeft = QUESTION_SECONDS;
+      let showingAnswer = false;
 
-    const qCounterEl = document.getElementById('qCounter');
-    const timerBoxEl = document.getElementById('timerBox');
-    const progressBarEl = document.getElementById('progressBar');
-    const qBadgeEl = document.getElementById('qBadge');
-    const questionTextEl = document.getElementById('questionText');
-    const optionsGridEl = document.getElementById('optionsGrid');
-    const answerBannerEl = document.getElementById('answerBanner');
+      const qCounterEl = document.getElementById('qCounter');
+      const timerBoxEl = document.getElementById('timerBox');
+      const progressBarEl = document.getElementById('progressBar');
+      const qBadgeEl = document.getElementById('qBadge');
+      const questionTextEl = document.getElementById('questionText');
+      const optionsGridEl = document.getElementById('optionsGrid');
+      const answerBannerEl = document.getElementById('answerBanner');
 
-    function renderQuestion() {
-      showingAnswer = false;
-      timeLeft = QUESTION_SECONDS;
-      const item = quizList[currentIndex];
-      const qNum = currentIndex + 1;
+      function renderQuestion() {
+        showingAnswer = false;
+        timeLeft = QUESTION_SECONDS;
+        const item = quizList[currentIndex];
+        const qNum = currentIndex + 1;
 
-      qCounterEl.textContent = `प्रश्न ${qNum} / ${quizList.length}`;
-      qBadgeEl.textContent = `Q.${qNum}`;
-      questionTextEl.textContent = item.question;
+        qCounterEl.textContent = `प्रश्न ${qNum} / ${quizList.length}`;
+        qBadgeEl.textContent = `Q.${qNum}`;
+        questionTextEl.textContent = item.question;
 
-      timerBoxEl.className = 'timer-box';
-      timerBoxEl.textContent = `⏱ ${timeLeft}s`;
-      progressBarEl.style.width = '100%';
+        timerBoxEl.className = 'timer-box';
+        timerBoxEl.textContent = `⏱ ${timeLeft}s`;
+        progressBarEl.style.width = '100%';
 
-      const letters = ['A', 'B', 'C', 'D'];
-      optionsGridEl.innerHTML = item.options
-        .map((opt, idx) => `
-          <div class="option-card" id="opt-${idx}">
-            <div class="opt-letter">${letters[idx]}</div>
-            <div class="opt-text">${opt}</div>
-          </div>
-        `)
-        .join('');
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsGridEl.innerHTML = item.options
+          .map((opt, idx) => `
+            <div class="option-card" id="opt-${idx}">
+              <div class="opt-letter">${letters[idx]}</div>
+              <div class="opt-text">${opt}</div>
+            </div>
+          `)
+          .join('');
 
-      answerBannerEl.innerHTML = `
-        <span>💬 अपना उत्तर Live Chat में A, B, C या D लिखकर भेजें!</span>
-        <span>⏱ 15 सेकंड का समय</span>
-      `;
-    }
+        answerBannerEl.innerHTML = `
+          <span class="banner-main">💬 अपना उत्तर Live Chat में A, B, C या D लिखकर भेजें!</span>
+          <span class="banner-sub">⏱ 15 सेकंड</span>
+        `;
 
-    function revealAnswer() {
-      showingAnswer = true;
-      timeLeft = ANSWER_SECONDS;
-      const item = quizList[currentIndex];
-      const letters = ['A', 'B', 'C', 'D'];
-
-      timerBoxEl.className = 'timer-box answer-mode';
-      timerBoxEl.textContent = `✓ उत्तर`;
-      progressBarEl.style.width = '0%';
-
-      item.options.forEach((_, idx) => {
-        const card = document.getElementById(`opt-${idx}`);
-        if (!card) return;
-        if (idx === item.answerIndex) {
-          card.classList.add('correct');
-        } else {
-          card.classList.add('dimmed');
-        }
-      });
-
-      const correctLetter = letters[item.answerIndex] || 'A';
-      const correctText = item.options[item.answerIndex] || '';
-      const extraInfo = item.explanation ? ` — ${item.explanation}` : '';
-
-      answerBannerEl.innerHTML = `
-        <span>✅ सही उत्तर: <strong>(${correctLetter}) ${correctText}</strong>${extraInfo}</span>
-        <span>अगला प्रश्न ${ANSWER_SECONDS}s में...</span>
-      `;
-
-      playAnswerChime();
-    }
-
-    renderQuestion();
-
-    setInterval(() => {
-      timeLeft--;
-
-      if (!showingAnswer) {
-        if (timeLeft > 0) {
-          timerBoxEl.textContent = `⏱ ${timeLeft}s`;
-          progressBarEl.style.width = `${(timeLeft / QUESTION_SECONDS) * 100}%`;
-          if (timeLeft <= 5) {
-            timerBoxEl.classList.add('urgent');
-            playTickSound();
-          }
-        } else {
-          revealAnswer();
-        }
-      } else {
-        if (timeLeft <= 0) {
-          currentIndex = (currentIndex + 1) % quizList.length;
-          renderQuestion();
-        }
+        playClockTick(timeLeft);
       }
-    }, 1000);
+
+      function revealAnswer() {
+        showingAnswer = true;
+        timeLeft = ANSWER_SECONDS;
+            const item = quizList[currentIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    timerBoxEl.className = 'timer-box answer-mode';
+    timerBoxEl.textContent = `✓ उत्तर`;
+    progressBarEl.style.width = '0%';
+
+    item.options.forEach((_, idx) => {
+      const card = document.getElementById(`opt-${idx}`);
+      if (!card) return;
+      if (idx === item.answerIndex) {
+        card.classList.add('correct');
+      } else {
+        card.classList.add('dimmed');
+      }
+    });
+
+    const correctLetter = letters[item.answerIndex] || 'A';
+    const correctText = item.options[item.answerIndex] || '';
+    const extraInfo = item.explanation ? ` — ${item.explanation}` : '';
+
+    answerBannerEl.innerHTML = `
+      <span class="banner-main">✅ सही उत्तर: <strong>(${correctLetter}) ${correctText}</strong>${extraInfo}</span>
+      <span class="banner-sub">अगला प्रश्न ${ANSWER_SECONDS}s में</span>
+    `;
+
+    playAnswerChime();
+  }
+
+  renderQuestion();
+
+  setInterval(() => {
+    timeLeft--;
+
+    if (!showingAnswer) {
+      if (timeLeft > 0) {
+        timerBoxEl.textContent = `⏱ ${timeLeft}s`;
+        progressBarEl.style.width = `${(timeLeft / QUESTION_SECONDS) * 100}%`;
+        if (timeLeft <= 4) {
+          timerBoxEl.classList.add('urgent');
+        }
+        playClockTick(timeLeft);
+      } else {
+        revealAnswer();
+      }
+    } else {
+      if (timeLeft <= 0) {
+        currentIndex = (currentIndex + 1) % quizList.length;
+        renderQuestion();
+      }
+    }
+  }, 1000);
+})();
   </script>
 </body>
 </html>
