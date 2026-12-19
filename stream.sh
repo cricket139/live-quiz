@@ -50,13 +50,15 @@ echo "Starting YouTube Live for $HOURS_VAL hours ($DURATION seconds)..."
 
 set +e
 timeout "$DURATION" ffmpeg -y \
-  -f x11grab -draw_mouse 0 -framerate 30 -video_size 1280x720 -i :99.0 \
-  -f pulse -i virt_sink.monitor \
-  -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
-  -pix_fmt yuv420p -g 60 -keyint_min 60 \
-  -c:a aac -b:a 128k -ar 44100 \
+  -thread_queue_size 1024 -f x11grab -draw_mouse 0 -framerate 25 -video_size 1280x720 -i :99.0 \
+  -thread_queue_size 1024 -f pulse -i virt_sink.monitor \
+  -c:v libx264 -preset ultrafast -tune zerolatency \
+  -b:v 2500k -minrate 2500k -maxrate 2500k -bufsize 5000k \
+  -x264-params "nal-hrd=cbr:force-cfr=1" \
+  -pix_fmt yuv420p -r 25 -g 50 -keyint_min 50 -sc_threshold 0 \
+  -c:a aac -b:a 128k -ar 48000 -ac 2 \
   -f flv "rtmp://a.rtmp.youtube.com/live2/$CLEAN_KEY"
-EXIT_CODE=$?
+  EXIT_CODE=$?
 if [ "$EXIT_CODE" -ne 0 ] && [ "$EXIT_CODE" -ne 124 ]; then
   echo "FFmpeg failed with exit code $EXIT_CODE"
   exit "$EXIT_CODE"
